@@ -1,0 +1,18 @@
+<div class="api-config">
+  <h3><span class="icon">🔑</span> Configuración API</h3>
+  <div class="input-group">
+    <input 
+      type="{{ showApiKey ? 'text' : 'password' }}" 
+      [(ngModel)]="apiKey" 
+      (ngModelChange)="onApiKeyChange()"
+      placeholder="Ingresa tu API Key de OpenAI"
+    >
+    <button class="toggle-visibility" (click)="toggleApiKeyVisibility()">
+      {{ showApiKey ? '👁️' : '👁️‍🗨️' }}
+    </button>
+  </div>
+  <select [(ngModel)]="currentModel" (ngModelChange)="onModelChange()">
+    <option value="gpt-4-turbo-preview">GPT-4 Turbo</option>
+    <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+  </select>
+</div>

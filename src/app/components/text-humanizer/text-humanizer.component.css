@@ -1,0 +1,212 @@
+.parchment-container {
+  perspective: 1000px;
+  margin: 2rem auto;
+  max-width: 900px;
+}
+
+.parchment {
+  background-color: var(--parchment);
+  background-image: linear-gradient(to bottom, rgba(245, 233, 210, 0.8), rgba(245, 233, 210, 0.9));
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3),
+              0 0 60px rgba(212, 175, 55, 0.2),
+              inset 0 0 20px rgba(0, 0, 0, 0.1);
+  padding: 3rem;
+  border-radius: 5px;
+  transform-style: preserve-3d;
+  transform: rotateY(5deg) rotateX(1deg);
+  transition: transform 0.5s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+}
+
+.parchment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://www.transparenttextures.com/patterns/old-map.png');
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.parchment:hover {
+  transform: rotateY(0) rotateX(0);
+}
+
+.success-animation {
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.5) !important;
+}
+
+textarea {
+  width: 100%;
+  min-height: 200px;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #333;
+  outline: none;
+}
+
+#outputText {
+  color: #222;
+  min-height: 250px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem auto;
+  max-width: 900px;
+}
+
+.btn {
+  background: var(--purple);
+  color: var(--gold);
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(74, 29, 150, 0.5);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 2px solid var(--gold);
+  border-radius: 40px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(74, 29, 150, 0.8);
+}
+
+.btn:hover::before {
+  opacity: 0.6;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-copy {
+  background: var(--gold);
+  color: var(--dark);
+  margin-top: 1rem;
+  display: block;
+  width: 200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.credits-container {
+  background: rgba(74, 29, 150, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: #1a103d;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.8rem;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+.result-container {
+  max-width: 900px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.result-container h3 {
+  color: var(--gold);
+  font-family: 'Cinzel Decorative', cursive;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  color: #666;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(212, 175, 55, 0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .parchment {
+    padding: 1.5rem;
+  }
+  
+  .controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .credits-container {
+    width: 100%;
+    justify-content: center;
+  }
+}

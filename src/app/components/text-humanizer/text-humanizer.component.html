@@ -1,0 +1,29 @@
+<div class="parchment-container">
+  <div class="parchment">
+    <textarea [(ngModel)]="inputText" placeholder="Escribe o pega aquí tu texto generado por IA..."></textarea>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn" (click)="humanizeText()" [disabled]="isLoading">Humanizar Texto</button>
+  <div class="credits-container">
+    <span [style.color]="statusColor">{{ statusMessage }}</span>
+    <div class="tooltip">ℹ️
+      <span class="tooltiptext">Conectado a OpenAI API</span>
+    </div>
+  </div>
+</div>
+
+<div class="result-container">
+  <h3><span class="icon">✒️</span> Texto Humanizado</h3>
+  <div class="parchment">
+    <textarea [(ngModel)]="outputText" readonly></textarea>
+    <div class="loading" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Transformando texto...</p>
+    </div>
+  </div>
+  <button class="btn btn-copy" (click)="copyToClipboard()">📋 Copiar Texto</button>
+</div>
+
+<app-api-config></app-api-config>
